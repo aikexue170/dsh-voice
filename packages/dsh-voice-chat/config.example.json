@@ -1,0 +1,18 @@
+{
+  "_comment": "Copy this file to config.json next to it, then edit. Environment variables DSH_VOICE_STT_* override these values at boot.",
+  "settingsFile": "~/.dsh/voice-chat-settings.json",
+  "stateDir": "/tmp/asr-server",
+  "tmpDir": "/tmp/voice-chat",
+  "workdir": "/tmp",
+  "asrPath": "/v1/audio/transcriptions",
+  "asrModel": "qwen3-asr",
+  "service": {
+    "condaEnv": "vllm",
+    "modelPath": "~/models/stt/Qwen3-ASR-1.7B",
+    "host": "127.0.0.1",
+    "port": "8081",
+    "gpuMem": "0.10",
+    "maxModelLen": "8192",
+    "extraArgs": "--enforce-eager --trust-remote-code --served-model-name qwen3-asr"
+  }
+}

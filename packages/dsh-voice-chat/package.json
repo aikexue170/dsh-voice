@@ -1,0 +1,33 @@
+{
+  "name": "@aikexue170/dsh-voice-chat",
+  "description": "Hands-free voice chat for dsh: VAD / push-to-talk mic pill, Qwen3-ASR transcription via vLLM, agent.followup message injection, half-duplex mute, STT service manager and settings page (dual-face static plugin).",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "config.example.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aikexue170/dsh-voice.git",
+    "directory": "packages/dsh-voice-chat"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

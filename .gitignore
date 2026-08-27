@@ -1,0 +1,47 @@
+# Local machine configuration
+packages/*/config.json
+
+# Runtime settings, logs, temp files
+tts-notify-settings.json
+voice-chat-settings.json
+*.log
+logs/
+tmp/
+exp/
+exp_out/
+__pycache__/
+*.py[cod]
+
+# Model weights and training artifacts
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.npy
+*.npz
+*.gguf
+
+# Audio / video / datasets / archives (do not commit training data)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.7z
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Package managers / editors
+node_modules/
+.venv/
+venv/
+.DS_Store
+*.swp

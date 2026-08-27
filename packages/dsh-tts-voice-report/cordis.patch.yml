@@ -1,0 +1,12 @@
+# dsh-tts-voice-report bundle patch: inserts the TTS broadcast plugin row.
+#
+# `dsh plugin --profile web add <path-to-this-package>` registers this package
+# as a profile dependency and reconciles the profile's dsh.profile.bundles, so
+# the row below is applied on every `dsh web` boot (auto-mount after restart).
+#
+# Machine-local values (GPT-SoVITS repo, Python env, ports, model registry,
+# voices directory) are configured in the package's config.json, not here.
+# Copy config.example.json to config.json before first use.
+- insert:
+    - id: tts-voice-report
+      name: '@aikexue170/dsh-tts-voice-report'

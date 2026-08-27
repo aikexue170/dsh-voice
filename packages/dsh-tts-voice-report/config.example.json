@@ -1,0 +1,36 @@
+{
+  "_comment": "Copy this file to config.json next to it, then edit. Environment variables DSH_VOICE_TTS_* override these values at boot.",
+  "repo": "~/gpt-sovits",
+  "settingsFile": "",
+  "tmpDir": "",
+  "defaultVoicesDir": "",
+  "defaultModel": "base",
+  "defaultService": {
+    "host": "127.0.0.1",
+    "port": 9880,
+    "condaEnv": "python3",
+    "launchArgs": "api_v2.py -a 127.0.0.1 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml",
+    "workdir": ""
+  },
+  "models": {
+    "base": {
+      "label": "官方基座 v2ProPlus（零样本克隆）",
+      "config": "GPT_SoVITS/configs/tts_infer.yaml",
+      "gpt": "GPT_SoVITS/pretrained_models/s1v3.ckpt",
+      "sovits": "GPT_SoVITS/pretrained_models/v2Pro/s2Gv2ProPlus.pth",
+      "version": "v2ProPlus"
+    }
+  },
+  "emotions": {
+    "caring": "劝慰",
+    "playful": "俏皮",
+    "confident": "自信"
+  },
+  "defaultEmotionRefs": {
+    "caring": "",
+    "playful": "",
+    "confident": ""
+  },
+  "defaultCharacter": "你是本机的语音播报助手。任务完成或需要用户行动时，用 2~4 句简短、口语化的话向用户汇报；不要使用 markdown，不要出现特殊符号；语气自然、清楚、不夸张。",
+  "defaultNotifyPolicy": "语音播报规范（voice_report 工具）：在以下情况必须调用 voice_report 用语音提醒用户：\n1. 用户说完话时，回复一句话，告诉用户你打算开工；\n2. 完成一项任务或一段较重要的工作（包括后台任务/子任务结束时），简要汇报做了什么；\n3. 需要等待用户行动时（审批、回答、选择、试听、确认等），简要说明在等什么；\n4. 遇到靠自己难以解决的问题时，简要说明并请求用户帮助。\n规则：\n- 纯对话式交互（快问快答、确认理解）不需要播报；\n- 播报内容 2~4 句，口吻按工具描述中的角色设定。"
+}

@@ -1,0 +1,12 @@
+# dsh-voice-chat bundle patch: inserts the voice-chat plugin row.
+#
+# `dsh plugin --profile web add <path-to-this-package>` registers this package
+# as a profile dependency and reconciles the profile's dsh.profile.bundles, so
+# the row below is applied on every `dsh web` boot (auto-mount after restart).
+#
+# Machine-local values (vLLM binary, ASR model path, host/port, VRAM budget)
+# are configured in the package's config.json, not here.
+# Copy config.example.json to config.json before first use.
+- insert:
+    - id: voice-chat
+      name: '@aikexue170/dsh-voice-chat'
