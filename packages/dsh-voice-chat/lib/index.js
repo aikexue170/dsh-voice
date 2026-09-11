@@ -170,11 +170,16 @@ export function apply(ctx) {
       ttsActive = true
       ttsCallId = data.callId !== undefined ? String(data.callId) : null
     } else if (type === 'tool/result' && data !== null && typeof data === 'object' && ttsActive === true && ttsCallId !== null) {
-      // ToolResultMessage nests the callId at data.message.callId (NOT at
-      // data.callId like tool/call) — matching the wrong path leaves the
-      // pill muted forever.
+      // ToolResultMessage carries the callId under message.source.callId on
+      // current dsh (data.callId belongs to tool/call); older builds exposed it
+      // directly on the message, so both paths are accepted. Matching the wrong
+      // path leaves the pill muted until turn/end.
       const msg = data.message
-      const rid = msg !== null && typeof msg === 'object' && msg.callId !== undefined ? String(msg.callId) : null
+      const source = msg !== null && typeof msg === 'object' ? msg.source : undefined
+      const fromSource = source !== null && typeof source === 'object' && source.callId !== undefined ? source.callId : undefined
+      const fromMessage = msg !== null && typeof msg === 'object' && msg.callId !== undefined ? msg.callId : undefined
+      const raw = fromSource !== undefined ? fromSource : fromMessage
+      const rid = raw !== undefined ? String(raw) : null
       if (rid !== null && rid === ttsCallId) {
         ttsActive = false
         ttsCallId = null

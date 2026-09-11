@@ -74,6 +74,15 @@ Then map each FAIL/WARN item to the relevant section of
 
 - Host code is plain ESM under `packages/*/lib/index.js`; browser code is
   `lib/client.js`. No build step.
+- **dsh compatibility baseline: 0.1.5-rc.2** (verified; `user/message`,
+  `tool/call` and `tool/result` payloads, `agent.followup`, `ctx.fs`,
+  `ctx.shell`, `ctx.systemPrompt`, `ctx.webServer` and the `dsh.client` slot
+  contract all match this release). On a dsh upgrade, re-check those seams
+  first: `tool/result` carries the call id at `data.message.source.callId`,
+  `agent/status` payloads are `{ agent, status }`, events are
+  `session/event(session, event)`, and `ctx.shell.run()` returns
+  `stdout.text` / `stderr.text`. Keep the plugins loadable on the
+  then-current release before changing config or docs.
 - Keep the package-private HTTP routes `/tts/api/*` and `/voice/api/*`
   behind the existing `trusted()` check.
 - Keep shell calls sandboxed unless the command truly needs host access

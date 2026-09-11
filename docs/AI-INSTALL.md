@@ -25,6 +25,10 @@ pactl info 2>/dev/null | sed -n '1,8p'
 ls -d ~/miniconda3 ~/anaconda3 2>/dev/null || true
 ```
 
+> dsh 版本：本插件包已在 **dsh 0.1.5-rc.2** 上验证（`dsh plugin --profile web add`
+> 需要 0.1.x 的 dsh CLI）。如果 `dsh --version` 是更旧的构建，先升级 dsh，再继续
+> 安装；升级 dsh 后重新运行 `./scripts/doctor.sh` 确认 profile 集成仍通过。
+
 把下面变量填好，后面命令直接引用。所有路径必须为绝对路径：
 
 | 变量 | 含义 | 示例 |

@@ -1,7 +1,7 @@
 {
   "name": "@aikexue170/dsh-voice-chat",
   "description": "Hands-free voice chat for dsh: VAD / push-to-talk mic pill, Qwen3-ASR transcription via vLLM, agent.followup message injection, half-duplex mute, STT service manager and settings page (dual-face static plugin).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "type": "module",

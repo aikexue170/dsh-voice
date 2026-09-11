@@ -50,7 +50,9 @@ loudnorm(-16 LUFS) + 1s 前导静音 ──► paplay/ffplay 从本机默认设�
 ## 最低要求
 
 - Linux；**强烈建议** NVIDIA GPU（TTS v2ProPlus 约需 3~10GB 显存，ASR 1.7B bf16 另需约 4GB；CPU 只能勉强跑小模型）
-- Node.js 与 dsh CLI；`ffmpeg`/`ffprobe`/`curl`；`paplay`/`pactl`（PulseAudio 或 PipeWire）
+- Node.js 与 dsh CLI（插件已在 **dsh 0.1.5-rc.2** 上验证；升级 dsh 后先跑
+  `./scripts/doctor.sh`，它包含 profile 集成检查）；`ffmpeg`/`ffprobe`/`curl`；
+  `paplay`/`pactl`（PulseAudio 或 PipeWire）
 - GPT-SoVITS 官方代码（固定 commit `48b1a016`）+ 其预训练资产
 - Qwen3-ASR-1.7B 模型目录 + 可用的 vLLM
 - 一个 conda/venv 给 GPT-SoVITS；vLLM 可在任意可执行环境
